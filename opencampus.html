@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>学校説明会・オープンキャンパス 申込み｜中央工学校 OSAKA</title>
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/opencampus.css" />
+</head>
+<body class="oc-page">
+  <div class="oc-wrap">
+    <div class="oc-topbar">
+      <div class="oc-brand">
+        <div class="oc-brand-name">中央工学校 OSAKA</div>
+      </div>
+      <div class="oc-nav">
+        <a href="index.html" class="oc-nav-pill">&larr; 学科紹介トップへ</a>
+      </div>
+    </div>
+<div class="oc-banner-wrap">
+        <img src="image/オープンキャンパス②.jpg" alt="オープンキャンパス" class="oc-banner-img" />
+      </div>
+    <h1 class="oc-h1">学校説明会・オープンキャンパス 申込み</h1>
+
+    <div class="oc-stepper">
+      <div class="oc-step active" id="step-1">1 入力 / 確認</div>
+      <div class="oc-step" id="step-2">2 送信完了</div>
+    </div>
+
+    <div class="done-box" id="done-box">
+      <div class="done-title" id="done-title">送信が完了しました</div>
+      <div class="mail-status">ブラウザの保存領域（localStorage）に申込みデータを記録しました（静的HTML版）。</div>
+      <table class="done-table" id="done-table"></table>
+      <div class="action-row">
+        <button type="button" class="oc-submit-btn" id="new-apply-btn">続けて別の申込みをする</button>
+      </div>
+    </div>
+
+    <div id="form-section">
+      <div class="oc-notice">
+        <p>入力内容をご確認の上、送信ボタンを押してください。</p>
+        <p>※ 「送信」ボタンを押す前に別ページへ移動すると、正しく申込みできない場合があります。</p>
+        <p>※ 旧字体の漢字を入力すると文字化けする場合があるため、常用漢字にて入力ください。</p>
+      </div>
+
+      <div class="oc-error" id="error-box" style="display: none;">
+        <ul id="error-list"></ul>
+      </div>
+
+      <form id="oc-form" novalidate>
+        <div class="oc-table">
+          <div class="oc-row">
+            <div class="oc-th"><span>開催形式</span></div>
+            <div class="oc-td"><span class="oc-fixed-badge">来校型オープンキャンパス</span></div>
+          </div>
+
+          <div class="oc-row">
+            <div class="oc-th"><span>参加希望日</span><span class="oc-req">必須</span></div>
+            <div class="oc-td">
+              <select name="visitDate" id="visitDate" class="select-full" required>
+                <option value="">選択ください</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="oc-row">
+            <div class="oc-th"><span>参加希望時間</span><span class="oc-req">必須</span></div>
+            <div class="oc-td">
+              <select name="visitTime" id="visitTime" class="select-full" required>
+                <option value="">選択ください</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="oc-row">
+            <div class="oc-th"><span>興味・関心のある分野<br><small>（複数選択可）</small></span><span class="oc-req">必須</span></div>
+            <div class="oc-td">
+              <div class="check-group" id="interests-group"></div>
+            </div>
+          </div>
+
+          <div class="oc-row">
+            <div class="oc-th"><span>氏名</span><span class="oc-req">必須</span></div>
+            <div class="oc-td">
+              <div class="inline-pair">
+                <div><span>姓</span><input type="text" name="sei" id="sei" placeholder="例：中央" required /></div>
+                <div><span>名</span><input type="text" name="mei" id="mei" placeholder="例：太郎" required /></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="oc-row">
+            <div class="oc-th"><span>フリガナ</span><span class="oc-req">必須</span></div>
+            <div class="oc-td">
+              <div class="inline-pair">
+                <div><span>セイ</span><input type="text" name="seiKana" id="seiKana" placeholder="例：チュウオウ" required /></div>
+                <div><span>メイ</span><input type="text" name="meiKana" id="meiKana" placeholder="例：タロウ" required /></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="oc-row">
+            <div class="oc-th"><span>年齢</span><span class="oc-req">必須</span></div>
+            <div class="oc-td">
+              <input type="number" name="age" id="age" min="10" max="99" style="width:90px;" required /> 歳
+            </div>
+          </div>
+
+          <div class="oc-row">
+            <div class="oc-th"><span>性別</span><span class="oc-req">必須</span></div>
+            <div class="oc-td">
+              <div class="inline-pair">
+                <label class="radio-label"><input type="radio" name="gender" value="男性" required /> 男性</label>
+                <label class="radio-label"><input type="radio" name="gender" value="女性" /> 女性</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="oc-row">
+            <div class="oc-th"><span>学年・職業</span><span class="oc-req">必須</span></div>
+            <div class="oc-td">
+              <div class="addr-stack">
+                <select name="gradeJob" id="gradeJob" class="select-full" required>
+                  <option value="">選択ください</option>
+                </select>
+                <small style="color:#6b7280;">保護者の方は「その他」を選択ください。申込み時点の学年・職業を選択ください。</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="oc-row">
+            <div class="oc-th"><span>学校名</span></div>
+            <div class="oc-td">
+              <input type="text" name="schoolName" id="schoolName" class="input-mid" placeholder="例：〇〇高校 / 日本語学校" />
+            </div>
+          </div>
+
+          <div class="oc-row">
+            <div class="oc-th"><span>電話番号<br><small>（自宅または携帯）</small></span><span class="oc-req">必須</span></div>
+            <div class="oc-td">
+              <div class="tel-wrap">
+                <input type="text" name="tel1" id="tel1" class="tel-input" maxlength="5" placeholder="090" required /> -
+                <input type="text" name="tel2" id="tel2" class="tel-input" maxlength="4" placeholder="1234" required /> -
+                <input type="text" name="tel3" id="tel3" class="tel-input" maxlength="4" placeholder="5678" required />
+              </div>
+            </div>
+          </div>
+
+          <div class="oc-row">
+            <div class="oc-th"><span>メールアドレス</span><span class="oc-req">必須</span></div>
+            <div class="oc-td">
+              <input type="email" name="email" id="email" class="input-mid" placeholder="example@email.com" required />
+            </div>
+          </div>
+
+          <div class="oc-row">
+            <div class="oc-th"><span>同伴者</span><span class="oc-req">必須</span></div>
+            <div class="oc-td">
+              <div class="inline-pair">
+                <label class="radio-label"><input type="radio" name="companion" value="同伴者あり" required /> 同伴者あり</label>
+                <label class="radio-label"><input type="radio" name="companion" value="同伴者なし" checked /> 同伴者なし</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="oc-row">
+            <div class="oc-th"><span>学校案内書の送付</span><span class="oc-req">必須</span></div>
+            <div class="oc-td">
+              <div class="inline-pair">
+                <label class="radio-label"><input type="radio" name="brochure" value="希望する" checked required /> 希望する</label>
+                <label class="radio-label"><input type="radio" name="brochure" value="希望しない" /> 希望しない</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="oc-row">
+            <div class="oc-th"><span>住所</span><span class="oc-req">必須</span></div>
+            <div class="oc-td">
+              <div class="addr-stack">
+                <div class="zip-row">
+                  <span>郵便番号（ハイフンなし）</span>
+                  <input type="text" id="zip" name="postalCode" class="zip-input" maxlength="7" placeholder="5610872" required />
+                  <button type="button" class="zip-btn" id="zip-lookup-btn">郵便番号を検索</button>
+                </div>
+                <div>
+                  <select id="prefecture" name="prefecture" class="select-full" required>
+                    <option value="">選択ください</option>
+                  </select>
+                </div>
+                <div><input type="text" id="city" name="city" class="input-full" placeholder="市区町村" required /></div>
+                <div><input type="text" id="street" name="street" class="input-full" placeholder="丁目・番地" required /></div>
+                <div><input type="text" name="building" id="building" class="input-full" placeholder="マンション名・棟番号・室番号" /></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <ul class="note-list">
+          <li>※ 静的HTML版のため、送信データはブラウザ内（localStorage）に保存されます。</li>
+          <li>※ 記入いただいた情報は、本校による案内書・入学関連情報の発信や連絡のみに使用します。</li>
+          <li>※ 入力された内容は、SSL通信により、個人情報を暗号化し送信します。</li>
+        </ul>
+
+        <div class="oc-submit-area">
+          <button type="submit" class="oc-submit-btn">入力内容で申し込む</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="footer-links">サイトポリシー / 利用環境 &nbsp;|&nbsp; © 中央工学校 OSAKA</div>
+  </div>
+
+  <script src="./js/opencampus.js"></script>
+</body>
+</html>

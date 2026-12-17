@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <title>中央工学校 OSAKA｜学科紹介（建築・IT・製造）</title>
+  <link rel="stylesheet" href="./css/style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.169.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.169.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Màn hình Loading chữ 中央工学校OSAKA -->
+  <div id="loading-screen" class="loading-screen" aria-hidden="true">
+    <div id="loading-text" class="loading-text">中央工学校OSAKA</div>
+  </div>
+
+  <!-- Canvas nền chuyển động -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- ==================== HEADER & NAVIGATION ==================== -->
+  <header class="site-header" id="home">
+    <nav class="navbar" aria-label="メインナビゲーション">
+      <a href="#home" class="college-logo">
+        <img src="./image/logo truong.png" alt="中央工学校 OSAKA ロゴ">
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#subjects-overview">学科一覧</a></li>
+        <li><a href="#detail-kenchiku">建築</a></li>
+        <li><a href="#detail-it">IT</a></li>
+        <li><a href="#detail-monozukuri">製造</a></li>
+        <li><a href="#school-events">イベント</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <div class="country">
+          <div class="dropdown-parent">
+            <button type="button" class="lang-select-btn" id="header-lang-btn">
+              日本語 <i class="fa-solid fa-caret-down"></i>
+            </button>
+            <ul class="dropdown-menu">
+  <li>
+    <a href="#" data-lang-switch="ja">
+      <img src="./image/iconjapan.png" width="20" height="20" alt="" class="dropdown-lang-icon">
+      <span>日本語</span>
+    </a>
+  </li>
+  <li>
+    <a href="#" data-lang-switch="vi">
+      <img src="image/vietnamlogo.png" width="20" height="20" alt="" class="dropdown-lang-icon">
+      <span>Tiếng Việt</span>
+    </a>
+  </li>
+  <li>
+    <a href="#" data-lang-switch="en">
+      <img src="image/englishlogo.png" width="20" height="20" alt="" class="dropdown-lang-icon">
+      <span>English</span>
+    </a>
+  </li>
+</ul>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Banner Slider -->
+    <div class="hero-section">
+      <div class="subject-slider">
+        <img src="./image/banner1.png" class="active" alt="中央工学校 OSAKA キャンパスライフ 1">
+        <img src="./image/banner2.jpg" alt="中央工学校 OSAKA 実習風景 2">
+        <img src="image/DSC04386.jpg " alt="中央工学校 OSAKA イベント 3">
+        <div class="hero-overlay">
+          <h1 class="hero-title" id="hero-title">ブリッジエンジニア科</h1>
+          <p class="hero-desc" id="hero-desc">建築・IT・製造の3分野で、実践力と創造力を備えたプロフェッショナルを育成します。</p>
+          <div class="hero-cta-group">
+            <a href="./opencampus.html" target="_blank" rel="noopener noreferrer" class="btn-primary-oc" id="hero-oc-btn">
+              オープンキャンパス申込み <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+            <a href="#subjects-overview" class="btn-secondary-oc" id="hero-sub-btn">学科を見る</a>
+          </div>
+        </div>
+      </div>
+      <div class="dots-container" id="subject-dots"></div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== TỔNG QUAN 3 NGÀNH HỌC ==================== -->
+    <section class="overview-section" id="subjects-overview">
+      <div class="wrapper">
+        <h2 class="wrapper-title">
+          <i class="fa-solid fa-caret-left"></i> 学科紹介 <i class="fa-solid fa-caret-right"></i>
+        </h2>
+      </div>
+
+      <div class="school-subjects">
+        <article class="subject-card kenchiku">
+          <h2>建築</h2>
+          <p>建築の基礎、設計、AutoCAD、Revitを学び、日本国内または海外進出の建築・建設関連企業への就職を目指します。</p>
+          <div class="card-gallery">
+            <img src="./image/monozukuri-model.png" alt="建築 CAD 1">
+            <img src="./image/monozukuri-model2.png" alt="建築 CAD 2">
+          </div>
+          <div class="card-actions">
+            <a href="#detail-kenchiku" class="card-link-btn">3Dモデル・詳細へ</a>
+            <a href="./opencampus.html?course=kenchiku" target="_blank" rel="noopener noreferrer" class="card-oc-link">体験予約</a>
+          </div>
+        </article>
+
+        <article class="subject-card IT">
+          <h2>IT</h2>
+          <p>プログラミングやロボットプログラミング、HTMLやJavaScriptの基礎知識を身につけ、日本語・日本文化を知るITコミュニケーターとして活躍できる人材を目指します。</p>
+          <div class="card-gallery">
+            <img src="./image/ITmodel.jpg" alt="IT 実習 1">
+            <img src="./image/ITmodel2.jpeg" alt="IT 実習 2">
+          </div>
+          <div class="card-actions">
+            <a href="#detail-it" class="card-link-btn">紹介動画・詳細へ</a>
+            <a href="./opencampus.html?course=it" target="_blank" rel="noopener noreferrer" class="card-oc-link">体験予約</a>
+          </div>
+        </article>
+
+        <article class="subject-card monozukuri">
+          <h2>製造</h2>
+          <p>近年、製造現場では外国人人材の活躍に期待が高まっています。CADオペレーター、NCオペレーターをはじめモノづくり大国日本で活躍できる人材を目指します。</p>
+          <div class="card-gallery">
+            <img src="./image/kenchikumodel.png" alt="製造 3D 1">
+            <img src="./image/kenchikumodel2.png" alt="製造 3D 2">
+          </div>
+          <div class="card-actions">
+            <a href="#detail-monozukuri" class="card-link-btn">3Dモデル・詳細へ</a>
+            <a href="./opencampus.html?course=monozukuri" target="_blank" rel="noopener noreferrer" class="card-oc-link">体験予約</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== CHI TIẾT TỪNG NGÀNH & 3D / VIDEO ==================== -->
+    <div class="page-wrapper">
+      <!-- 1. KENCHIKU (建築) -->
+      <article class="subject-block" id="detail-kenchiku" data-subject="kenchiku">
+        <div class="wrapper">
+          <h2 class="wrapper-title">
+            <i class="fa-solid fa-caret-left"></i> 建築 <i class="fa-solid fa-caret-right"></i>
+          </h2>
+        </div>
+
+        <section class="image-carousel-row">
+          <div class="side-label">
+            <div class="label-en">建築学科では、建築に関する基礎知識から設計・製図、3Dモデリングまで幅広く学びます。
+
+授業では、Autodesk InventorやAutoCADなどの専門ソフトウェアを使用し、建築図面の作成、3Dモデルの設計、建物の構造やデザインについて実践的に学習します。
+
+これらの学習を通して、設計力や空間認識能力、CAD操作スキルを身につけ、将来の建築・設計分野で活躍できる人材を目指します。</div>
+          </div>
+
+          <div class="carousel-box">
+            <button type="button" class="arrow-btn arrow-prev" aria-label="前の画像"></button>
+            <div class="image-stage"></div>
+            <button type="button" class="arrow-btn arrow-next" aria-label="次の画像"></button>
+          </div>
+        </section>
+
+        <h3 class="section-3d-title"><i class="fa-solid fa-cube"></i> 3D モデル</h3>
+
+        <section class="section-3d">
+          <div class="model-box"></div>
+          <p class="model-caption">
+            左ドラッグで移動・右ドラッグで360°回転・スクロールで拡大縮小
+          </p>
+        </section>
+      </article>
+
+      <!-- 2. IT -->
+      <article class="subject-block" id="detail-it" data-subject="it">
+        <div class="wrapper">
+          <h2 class="wrapper-title">
+            <i class="fa-solid fa-caret-left"></i> IT <i class="fa-solid fa-caret-right"></i>
+          </h2>
+        </div>
+
+        <section class="image-carousel-row">
+          <div class="side-label">
+            <div class="label-en">情報技術学科では、ITに関する基礎知識からプログラミング、Webサイト制作、コンピューターの活用方法まで幅広く学びます。
+
+授業では、MOS（Microsoft Office Specialist）の資格取得を目指し、WordやExcelなどのOfficeソフトの操作スキルを身につけます。また、Pythonを使用したプログラミングの基礎や、HTML・JavaScriptを活用したWebサイト制作について実践的に学習します。
+
+これらの学習を通して、ITスキル、論理的思考力、問題解決能力を身につけ、将来のIT業界で活躍できる人材を目指します。</div>
+          </div>
+
+          <div class="carousel-box">
+            <button type="button" class="arrow-btn arrow-prev" aria-label="前の画像"></button>
+            <div class="image-stage"></div>
+            <button type="button" class="arrow-btn arrow-next" aria-label="次の画像"></button>
+          </div>
+        </section>
+
+        <h3 class="section-3d-title"><i class="fa-solid fa-circle-play"></i> 紹介動画</h3>
+
+        <section class="section-3d">
+          <div class="video-box"></div>
+          <p class="model-caption">
+            Webサイト紹介動画
+          </p>
+        </section>
+      </article>
+
+      <!-- 3. MONOZUKURI (製造) -->
+      <article class="subject-block" id="detail-monozukuri" data-subject="monozukuri">
+        <div class="wrapper">
+          <h2 class="wrapper-title">
+            <i class="fa-solid fa-caret-left"></i> 製造 <i class="fa-solid fa-caret-right"></i>
+          </h2>
+        </div>
+
+        <section class="image-carousel-row">
+          <div class="side-label">
+            <div class="label-en">ものづくり学科では、機械設計や製造に関する基礎知識から、機械部品の設計、3Dモデリングまで幅広く学びます。
+
+授業では、AutoCADやAutodesk Inventorなどの専門ソフトウェアを使用し、機械の設計、ネジやボルトなどの機械部品の製図、3Dモデルの作成について実践的に学習します。
+
+また、機械の構造や部品の役割、設計図面の読み方などを理解し、ものづくりに必要な技術力や創造力を身につけます。将来、機械設計や製造業で活躍できる人材を目指します。</div>
+          </div>
+
+          <div class="carousel-box">
+            <button type="button" class="arrow-btn arrow-prev" aria-label="前の画像"></button>
+            <div class="image-stage"></div>
+            <button type="button" class="arrow-btn arrow-next" aria-label="次の画像"></button>
+          </div>
+        </section>
+
+        <h3 class="section-3d-title"><i class="fa-solid fa-cube"></i> 3D モデル</h3>
+
+        <section class="section-3d">
+          <div class="model-box"></div>
+          <p class="model-caption">
+            左ドラッグで移動・右ドラッグで360°回転・スクロールで拡大縮小
+          </p>
+        </section>
+      </article>
+    </div>
+
+    <!-- ==================== SỰ KIỆN TRƯỜNG (イベント) ==================== -->
+    <section class="event-section" id="school-events">
+      <div class="wrapper">
+        <h2 class="wrapper-title">
+          <i class="fa-solid fa-caret-left"></i> イベント <i class="fa-solid fa-caret-right"></i>
+        </h2>
+      </div>
+
+      <div class="school-event">
+        <div class="school-event-right">
+          <span class="event-tag">KAGAWA</span>
+          <h3>香川県（2日1泊）</h3>
+          <p>本校の目玉行事の一つが、香川県への2日1泊の学外研修です！
+文化・建築・ものづくりの現場を体感する実践的な学びはもちろん、名物のさぬきうどん手打ち体験や、石段で有名なこんぴらさん（金刀比羅宮）への参拝・登山など、香川ならではの楽しいプログラムが満載です。
+クラスメイトや先生と一緒に過ごしながら、実践的な学びと学生生活の大切な思い出を深めることができます
+
+</p>
+        </div>
+        <div class="school-event-media">
+          <img src="./image/香川研修⑤.jpg" alt="香川県研修旅行">
+        </div>
+        <div class="school-event-media">
+          <img src="image/kobe1.jpeg" alt="香川県研修旅行">
+        </div>
+        <div class="school-event-right">
+          <span class="event-tag">KOBE</span>
+          <h3>六甲山アスレチックパー</h3>
+          <p>神戸の六甲山アスレチックパーク GREENIAへの校外学習も大人気のイベントです！
+緑あふれる自然の中で、スリル満点の水上アスレチックや陸上コースにチャレンジしながら、クラスメイトや先生と一緒に思いきり体を動かして最高の思い出を作ることができます！</p>
+        </div>
+        <div class="school-event-right">
+          <span class="event-tag">TOKYO</span>
+          <h3>ディズニーランド（3日2泊）</h3>
+          <p>「魅力いっぱいの東京研修旅行は大人気の行事です！
+日本の伝統文化に触れる浅草散策や、大パノラマが広がる東京スカイツリー観光、そして夢の国東京ディズニーランドでの楽しい時間など、見どころが満載です。クラスメイトや先生と一緒に過ごしながら、一生忘れられない最高の思い出を作ることができます！</p>
+        </div>
+        <div class="school-event-media">
+          <img src="image/image2.jpeg" alt="香川県研修旅行">
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer" id="school-access">
+  <div class="footer-access-inner">
+    <!-- Cột trái: Bảng thông tin liên hệ -->
+    <div class="footer-info-col">
+      <div class="footer-info-row">
+        <div class="footer-label">所在地</div>
+        <div class="footer-value-group">
+          <div class="footer-address-item">
+            <span>大阪府豊中市寺内一丁目3-11 2号館（国際系）</span>
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA%E5%BA%9C%E8%B1%8A%E4%B8%AD%E5%B8%82%E5%AF%BA%E5%86%85%E4%B8%80%E4%B8%81%E7%9B%AE3-11"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="footer-map-btn"
+            >
+              Google Map
+            </a>
+          </div>
+          <div class="footer-address-item">
+            <span>大阪府豊中市寺内一丁目1-43 1号館（建築系）</span>
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA%E5%BA%9C%E8%B1%8A%E4%B8%AD%E5%B8%82%E5%AF%BA%E5%86%85%E4%B8%80%E4%B8%81%E7%9B%AE1-43"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="footer-map-btn"
+            >
+              Google Map
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-info-row">
+        <div class="footer-label">メールアドレス</div>
+        <div class="footer-value-group">
+          <a href="mailto:kokusai@chuoko-osaka.ac.jp" class="footer-mail-link">
+            kokusai@chuoko-osaka.ac.jp
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-info-row">
+        <div class="footer-label">電話番号</div>
+        <div class="footer-value-group">
+          <div>06-6866-0808</div>
+          <div>06-6866-1616（FAX）</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cột phải: Map bên cạnh -->
+    <div class="footer-map-col">
+      <div class="footer-map-tabs" role="tablist" aria-label="校舎マップ切替">
+        <button
+          type="button"
+          class="map-tab-btn is-active"
+          data-map-src="https://maps.google.com/maps?q=%E5%A4%A7%E9%98%AA%E5%BA%9C%E8%B1%8A%E4%B8%AD%E5%B8%82%E5%AF%BA%E5%86%85%E4%B8%80%E4%B8%81%E7%9B%AE3-11&t=&z=16&ie=UTF8&iwloc=&output=embed"
+        >
+          2号館（国際系）
+        </button>
+        <button
+          type="button"
+          class="map-tab-btn"
+          data-map-src="https://maps.google.com/maps?q=%E5%A4%A7%E9%98%AA%E5%BA%9C%E8%B1%8A%E4%B8%AD%E5%B8%82%E5%AF%BA%E5%86%85%E4%B8%80%E4%B8%81%E7%9B%AE1-43&t=&z=16&ie=UTF8&iwloc=&output=embed"
+        >
+          1号館（建築系）
+        </button>
+      </div>
+
+      <div class="footer-map-frame">
+        <iframe
+          id="footer-gmap-iframe"
+          title="中央工学校 OSAKA 地図"
+          src="https://maps.google.com/maps?q=%E5%A4%A7%E9%98%AA%E5%BA%9C%E8%B1%8A%E4%B8%AD%E5%B8%82%E5%AF%BA%E5%86%85%E4%B8%80%E4%B8%81%E7%9B%AE3-11&t=&z=16&ie=UTF8&iwloc=&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom-bar">
+    <p>© 中央工学校 OSAKA — 建築・IT・製造</p>
+  </div>
+</footer>
+
+  <!-- Nút Open Campus nổi bên phải -->
+  <a
+    href="./opencampus.html"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="dock-btn--oc"
+    aria-label="オープンキャンパス"
+  >
+    オープン<br />キャンパス
+  </a>
+
+  <!-- Chatbot nổi bên phải -->
+  <button type="button" class="chat-fab" id="chat-fab" aria-label="チャットを開く" aria-expanded="false">
+    CHAT
+  </button>
+
+  <section class="chat-popup" id="chat-popup" aria-label="学校案内チャットボット">
+    <header class="chat-header">
+      <div class="bot-info">
+        <div class="bot-avatar">CCTO</div>
+        <div>
+          <div class="bot-name" id="bot-title">Hỗ Trợ Sinh Viên</div>
+          <div class="bot-status">
+            <span class="status-dot"></span>
+            <span id="bot-subtitle">Trực tuyến • Nhà trường</span>
+          </div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="lang-btn" id="lang-toggle">日本語</button>
+        <button type="button" class="close-chat-btn" id="close-chat-btn" aria-label="閉じる">&times;</button>
+      </div>
+    </header>
+
+    <div class="quick-replies" id="quick-replies"></div>
+    <div class="chat-messages" id="chat-messages"></div>
+
+    <div class="chat-line-bar">
+      <a href="https://line.me/R/" target="_blank" rel="noopener noreferrer" class="line-link-btn" id="line-link-btn">
+        LINE Liên kết nhà trường
+      </a>
+    </div>
+
+    <form class="chat-input-area" id="chat-form">
+      <input
+        type="text"
+        class="chat-input"
+        id="chat-input"
+        placeholder="Nhập câu hỏi của bạn..."
+        autocomplete="off"
+      />
+      <button type="submit" class="send-btn" id="send-btn">Gửi</button>
+    </form>
+  </section>
+
+  <script type="module" src="./js/javascript.js"></script>
+</body>
+</html>
